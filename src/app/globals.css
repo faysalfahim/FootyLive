@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Clean neutral theme. Colors are intentionally minimal in Phase 1 — Tailwind's
+   zinc scale provides the neutral palette and `emerald` is the single accent. */
+
+:root {
+  --background: #ffffff;
+  --foreground: #18181b; /* zinc-900 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b; /* zinc-950 */
+    --foreground: #fafafa; /* zinc-50 */
+  }
+}
+
+body {
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Consistent, visible focus ring on every interactive element (a11y), even
+   where a component doesn't set its own. Uses the emerald accent. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #059669; /* emerald-600 */
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* Respect users who prefer reduced motion: neutralize the live pulse, skeleton
+   shimmer and all transitions/animations rather than removing the indicators. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
